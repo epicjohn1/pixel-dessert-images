@@ -17,3 +17,5 @@ jobs:
           name: dessert-gallery-export
           path: dessert-gallery-export.zip
           retention-days: 1
+
+# Temporary packaging helper; remove after archive retrieval.
