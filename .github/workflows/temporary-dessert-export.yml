@@ -1,0 +1,19 @@
+name: Temporary dessert gallery export
+on:
+  push:
+    paths:
+      - '.github/workflows/temporary-dessert-export.yml'
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package collections
+        run: zip -r dessert-gallery-export.zip Antarctica Sahara -x '*/README.md'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dessert-gallery-export
+          path: dessert-gallery-export.zip
+          retention-days: 1
